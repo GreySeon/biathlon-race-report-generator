@@ -347,7 +347,7 @@ function validateReportState(state) {
   if (!competition.value) {
     alert("Змагання не було вибрано!"); 
     return 1;
-  } else if (!gender.value) {
+  } else if (!gender.value && race.value != "mixed" && race.value != "single") {
     alert("Гендер не було вибрано!"); 
     return 1;
   } else if (!race.value) {
@@ -417,12 +417,16 @@ function validateReportState(state) {
 function getGenderLabel() {
   const masculineRaces = ["sprint", "masstart", "masstart60"];
 
+  if (gender.value === "" || race.value === "mixed" || race.value === "single") {
+    return " ";
+  }
+
   if (gender.value === "men") {
-    return masculineRaces.includes(race.value) ? "чоловічого" : "чоловічої";
+    return masculineRaces.includes(race.value) ? " чоловічого " : " чоловічої ";
   }
 
   if (gender.value === "women") {
-    return masculineRaces.includes(race.value) ? "жіночого" : "жіночої";
+    return masculineRaces.includes(race.value) ? " жіночого " : " жіночої ";
   }
 
   return "";
@@ -490,9 +494,15 @@ function generateText() {
   let speedOrShooting = "";
 
   if (biathletes.length > 6) {
-    speedOrShooting = isRelayRaceValue(race.value)
-                          ? "🎯 **Стрільба українців:**"
-                          : "🚀 **Швидкість українців:**";
+    if (!isRelayRaceValue(race.value) && gender.value === "men") {
+      speedOrShooting = "🚀 **Швидкість українців:**";
+    } else if (!isRelayRaceValue(race.value) && gender.value === "women") {
+      speedOrShooting = "🚀 **Швидкість українок:**";
+    } else if (race.value === "classic" && gender.value === "women") {
+      speedOrShooting = "🎯 **Стрільба українок:**"
+    } else {
+      speedOrShooting = "🎯 **Стрільба українців:**"
+    }
   }
 
   const topRows = [];
@@ -529,12 +539,12 @@ function generateText() {
   output.value = 
     "🏆" + selectedVenue.flag + " **" + 
     selectedCompetition + ", " +
-    selectedVenue.number + "-й етап " + 
-    selectedVenue.flag + "🏆\n" +
+    selectedVenue.number + "-й етап** " + 
+    selectedVenue.flag + "🏆\n**" +
     selectedVenue.stadium + ", " +
-    selectedVenue.country + " " +
-    "\nРезультати " +
-    modifiedGender + " " +
+    selectedVenue.country + "** " +
+    "\n**Результати" +
+    modifiedGender +
     modifiedRace + "**\n\n" +
     rows +
     descriptionText +
