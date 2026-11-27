@@ -236,11 +236,23 @@ async function populateBiathletes(generated) {
   for (const biathlete of biathletes) {
     biathlete.list.replaceChildren(); // Clear previous options
 
+    let rowSourceData = sourceData;
+
     if (!generated) {
       biathlete.name.value = "";
     }
 
-    const options = sourceData.map((item) => {
+    if (biathlete.mode === "dynamic") {
+      rowSourceData = sourceData.filter((athlete) =>
+        athlete.country === "Україна"
+      );
+
+      if (isRelayRaceValue(race.value)) {
+        biathlete.name.value = "Україна";
+      }
+    }
+
+    const options = rowSourceData.map((item) => {
       const value = isRelayRaceValue(race.value) ? item.country : item.name;
       const label = item.flag;
 
@@ -562,6 +574,17 @@ function copyTextWithSelection(output) {
   return document.execCommand("copy");
 }
 
+// Обмежити генерацію додаткових рядків до одного для естафет
+function pruneDynamicRowsForRelay() {
+  const dynamicRows = biathletes.filter(
+    (biathlete) => biathlete.mode === "dynamic"
+  );
+
+  for (const row of dynamicRows.slice(1)) {
+    removeAthleteRow(row);
+  }
+}
+
 competition.addEventListener("change", populateVenues);
 gender.addEventListener("change", () => {
   // Reset immediately if no gender was selected
@@ -579,6 +602,10 @@ gender.addEventListener("change", () => {
 });
 race.addEventListener("change", () => {
   const shouldClear = shouldClearOnRaceChange(previousRaceValue, race.value);
+
+  if (isRelayRaceValue(race.value)) {
+    pruneDynamicRowsForRelay();
+  }
 
   if (shouldClear) {
     clearAthleteRows();
@@ -599,6 +626,14 @@ race.addEventListener("change", () => {
 bindAthleteInputHandlers();
 
 addRowsButton.addEventListener("click", () => {
+  if (
+    isRelayRaceValue(race.value) &&
+    biathletes.some((biathlete) => biathlete.mode === "dynamic")
+  ) {
+    alert("Не можна згенерувати більше 1 рядка для естафет!");
+    return;
+  }
+
   const nextPlace = biathletes.length + 1;
   biathletes.push(AthleteResultRow.createDynamic(nextPlace));
   bindAthleteInputHandlers();
