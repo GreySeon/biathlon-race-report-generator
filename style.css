@@ -1,0 +1,273 @@
+body {
+  background-color: #deefff;
+}
+
+.race_info {
+  width: 480px;
+  max-width: none;
+  margin-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 16px;
+  row-gap: 10px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #abb2b7;
+  border-radius: 6px;
+  background-color: rgba(220, 223, 225, 0.55);
+}
+
+.race_field {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto max-content;
+  align-items: center;
+  gap: 8px;
+}
+
+.race_field label {
+  white-space: nowrap;
+}
+
+.race_field select {
+  min-width: 0;
+}
+
+#competition,
+#gender {
+  width: 100px;
+}
+
+#venue,
+#race {
+  width: 210px;
+}
+
+#top6 p,
+#dynamic p {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+#top6 .athlete_row,
+#top6 .shooting_row,
+#top6 .time_row,
+#dynamic .athlete_row,
+#dynamic .shooting_row,
+#dynamic .time_row {
+  display: flex;
+  align-items: center;
+}
+
+#top6 p datalist {
+  display: none;
+}
+
+button {
+  width: auto;
+}
+
+#top6 p > span,
+#dynamic p > span {
+  margin: 0;
+}
+
+#top6 p > span > *,
+#dynamic p > span > *,
+#dynamic p button {
+  margin: 2px;
+}
+
+#top6 .shooting_row,
+#dynamic .shooting_row {
+  margin-right: 0;
+}
+
+#top6 .shooting_row input:last-child,
+#dynamic .shooting_row input:last-child {
+  margin-right: 0;
+}
+
+#top6 .time_row > label:first-child,
+#dynamic .time_row > label:first-child {
+  margin-left: 0;
+}
+
+#top6 p,
+#dynamic p.athlete_row_container {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0;
+  padding: 6px 8px;
+  border: 1px solid #b0c9df;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+#dynamic p.athlete_row_container {
+  border-color: #d5c36a;
+  background-color: rgba(255, 247, 180, 0.55);
+}
+
+hr {
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid #9bb8d1;
+}
+
+@media (max-width: 750px) {
+  #top6 p,
+  #dynamic p {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    align-items: center;
+  }
+
+  #top6 .athlete_row,
+  #dynamic .athlete_row {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #top6 .shooting_row,
+  #dynamic .shooting_row {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #top6 .time_row,
+  #dynamic .time_row {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #dynamic p button {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 500px) {
+  .race_info {
+    width: 300px;
+    max-width: none;
+    margin-inline: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .race_field {
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  #competition,
+  #gender {
+    width: 100px;
+  }
+
+  #venue,
+  #race {
+    width: 210px;
+  }
+
+  #top6 p,
+  #dynamic p {
+    grid-template-columns: max-content max-content;
+  }
+
+  #top6 .athlete_row,
+  #dynamic .athlete_row {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+
+  #top6 .shooting_row,
+  #dynamic .shooting_row {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+  }
+
+  #top6 .time_row,
+  #dynamic .time_row {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  #dynamic p button {
+    grid-column: 2;
+    grid-row: 3;
+    margin-left: 24px;
+  }
+}
+
+@media (min-width: 750px) {
+  #top6 .time_row > label:first-child {
+    width: 4em;
+    text-align: right;
+  }
+
+  #dynamic .time_row > label:first-child {
+    width: 1.5em;
+    text-align: right;
+  }
+}
+
+.textareas {
+  display: grid;
+  grid-template-columns: 300px 300px;
+  align-items: start;
+  gap: 16px;
+}
+
+.description_area,
+.output_actions {
+  margin: 0;
+}
+
+.output_area {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+}
+
+.output_actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#description,
+#output {
+  width: 300px;
+  height: 180px;
+  min-width: 300px;
+  max-width: 300px;
+  min-height: 100px;
+  max-height: 100px;
+  box-sizing: border-box;
+  overflow: auto;
+  resize: none;
+}
+
+@media (max-width: 650px) {
+  .textareas {
+    grid-template-columns: 300px;
+  }
+}
+
+.row_hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  color: #4d5b66;
+}
+
+.row_hint span {
+  line-height: 1.4;
+}

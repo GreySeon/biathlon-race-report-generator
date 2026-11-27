@@ -39,6 +39,7 @@ class AthleteResultRow {
   // For dynamic generation of new fields
   createNewFields() {
     this.row = document.createElement("p");
+    this.row.className = "athlete_row_container";
 
     const placeInput = document.createElement("input");
     placeInput.type = "text";
@@ -95,13 +96,25 @@ class AthleteResultRow {
     this.deleteButton = document.createElement("button");
     this.deleteButton.id = `delete_rows_${this.athleteNumber}`;
     this.deleteButton.type = "button";
-    this.deleteButton.textContent = "Видалити рядок";
+    this.deleteButton.textContent = "Видалити";
 
     this.deleteButton.addEventListener("click", () => {
       this.deleteCreatedRow();
     });
 
-    this.row.append(placeInput, label, athleteInput, datalist, ...shootingInputs, ...timeElements, this.deleteButton);
+    const athleteRow = document.createElement("span");
+    athleteRow.className = "athlete_row";
+    athleteRow.append(placeInput, label, athleteInput, datalist);
+
+    const shootingRow = document.createElement("span");
+    shootingRow.className = "shooting_row";
+    shootingRow.append(...shootingInputs);
+
+    const timeRow = document.createElement("span");
+    timeRow.className = "time_row";
+    timeRow.append(...timeElements);
+
+    this.row.append(athleteRow, shootingRow, timeRow, this.deleteButton);
     const dynamicContainer = document.getElementById("dynamic");
     dynamicContainer.appendChild(this.row);
 
