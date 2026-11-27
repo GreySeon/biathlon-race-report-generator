@@ -34,7 +34,7 @@ const output = document.getElementById("output");
 const generateTextButton = document.getElementById("generate_text");
 const copyTextButton = document.getElementById("copy_text");
 
-const codes = [222, 333, 444]; // DNS, DNF, LAP
+const codes = [222, 333, 444, 555]; // DNS, DNF, LAP, DSQ
 
 // Race helpers
 function isRelayRaceValue(value) {
@@ -359,7 +359,7 @@ function validateReportState(state) {
       return 1;
     }
 
-    if (seenPlaces.has(place)) {
+    if (seenPlaces.has(place) && place < 200) {
       const duplicateName = seenPlaces.get(place);
 
       alert(
@@ -444,6 +444,7 @@ function hasFinished(row) {
   if (place === 222) return "DNS";
   if (place === 333) return "DNF";
   if (place === 444) return "LAP";
+  if (place === 555) return "DSQ";
   return "finished";
 }
 
