@@ -638,6 +638,7 @@ addRowsButton.addEventListener("click", () => {
   biathletes.push(AthleteResultRow.createDynamic(nextPlace));
   bindAthleteInputHandlers();
   populateBiathletes(true);
+  disableShooting();
 });
 
 generateTextButton.addEventListener("click", generateText);
