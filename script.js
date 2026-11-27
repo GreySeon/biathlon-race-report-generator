@@ -474,7 +474,14 @@ function generateText() {
 
   const descriptionText = description.value === ""
                           ? "\n\n"
-                          : "\n\n" + description.value;
+                          : "\n\n" + description.value + "\n\n";
+  let speedOrShooting = "";
+
+  if (biathletes.length > 6) {
+    speedOrShooting = isRelayRaceValue(race.value)
+                          ? "🎯 **Стрільба українців:**"
+                          : "🚀 **Швидкість українців:**";
+  }
 
   const topRows = [];
   const dynamicRows = [];
@@ -508,7 +515,7 @@ function generateText() {
     : topRows.join("\n");
   
   output.value = 
-    "🏆" + selectedVenue.flag + " " + 
+    "🏆" + selectedVenue.flag + " **" + 
     selectedCompetition + ", " +
     selectedVenue.number + "-й етап " + 
     selectedVenue.flag + "🏆\n" +
@@ -516,9 +523,10 @@ function generateText() {
     selectedVenue.country + " " +
     "\nРезультати " +
     modifiedGender + " " +
-    modifiedRace + "\n\n" +
+    modifiedRace + "**\n\n" +
     rows +
-    descriptionText;
+    descriptionText +
+    speedOrShooting;
 }
 
 function copyText() {
