@@ -205,6 +205,10 @@ async function populateVenues() {
   });
 
   venue.append(...options); // "..." is used instead of a "for" loop
+
+  if (venues.length >= 2) {
+    venue.selectedIndex = 1; // Select the 2nd option
+  }
 }
 
 async function loadBiathleteData() {
@@ -526,20 +530,41 @@ function generateText() {
     );
 
     if (row.mode === "dynamic") {
-      dynamicRows.push(result);
+      dynamicRows.push({
+        place: Number(getPlaceNumber(row)),
+        status,
+        originalIndex: index,
+        result,
+      });
     } else {
       topRows.push(result);
     }
   });
 
-  const rows = dynamicRows.length
-    ? `${topRows.join("\n")}\n...\n${dynamicRows.join("\n")}`
+  dynamicRows.sort((a, b) => {
+    const aFinished = a.status === "finished";
+    const bFinished = b.status === "finished";
+
+    if (aFinished && !bFinished) return -1;
+    if (!aFinished && bFinished) return 1;
+
+    if (aFinished && bFinished) {
+      return a.place - b.place;
+    }
+
+    return a.originalIndex - b.originalIndex;
+  });
+
+  const sortedDynamicRows = dynamicRows.map((item) => item.result);
+
+  const rows = sortedDynamicRows.length
+    ? `${topRows.join("\n")}\n...\n${sortedDynamicRows.join("\n")}`
     : topRows.join("\n");
-  
-  output.value = 
-    "🏆" + selectedVenue.flag + " **" + 
+
+  output.value =
+    "🏆" + selectedVenue.flag + " **" +
     selectedCompetition + ", " +
-    selectedVenue.number + "-й етап** " + 
+    selectedVenue.number + "-й етап** " +
     selectedVenue.flag + "🏆\n**" +
     selectedVenue.stadium + ", " +
     selectedVenue.country + "** " +
