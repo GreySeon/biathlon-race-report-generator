@@ -36,6 +36,18 @@ const copyTextButton = document.getElementById("copy_text");
 
 const codes = [222, 333, 444, 555]; // DNS, DNF, LAP, DSQ
 
+function changeDescription() {
+  if (!isRelayRaceValue(race.value) && gender.value === "men") {
+    description.value = "\n\n🚀 **Швидкість українців:**\n";
+  } else if (!isRelayRaceValue(race.value) && gender.value === "women") {
+    description.value = "\n\n🚀 **Швидкість українок:**\n";
+  } else if (race.value === "classic" && gender.value === "women") {
+    description.value = "\n\n🎯 **Стрільба українок:**\n"
+  } else {
+    description.value = "\n\n🎯 **Стрільба українців:**\n"
+  }
+}
+
 // Race helpers
 function isRelayRaceValue(value) {
   return (
@@ -495,7 +507,7 @@ function generateText() {
   const descriptionText = description.value === ""
                           ? "\n\n"
                           : "\n\n" + description.value + "\n\n";
-  let speedOrShooting = "";
+  /*let speedOrShooting = "";
 
   if (biathletes.length > 6) {
     if (!isRelayRaceValue(race.value) && gender.value === "men") {
@@ -507,7 +519,7 @@ function generateText() {
     } else {
       speedOrShooting = "🎯 **Стрільба українців:**"
     }
-  }
+  }*/
 
   const topRows = [];
   const dynamicRows = [];
@@ -572,8 +584,8 @@ function generateText() {
     modifiedGender +
     modifiedRace + "**\n\n" +
     rows +
-    descriptionText +
-    speedOrShooting;
+    descriptionText /*+
+    speedOrShooting*/;
 }
 
 function copyText() {
@@ -633,6 +645,8 @@ gender.addEventListener("change", () => {
     populateBiathletes();
   }
 
+  changeDescription();
+
   previousGender = gender.value;
 });
 race.addEventListener("change", () => {
@@ -649,6 +663,7 @@ race.addEventListener("change", () => {
 
   disableShooting();
   addHours();
+  changeDescription();
 
   for (const athlete of biathletes) {
     for (const input of athlete.shooting) {

@@ -84,14 +84,30 @@ button {
   margin-right: 0;
 }
 
-#top6 .shooting_row input:last-child,
-#dynamic .shooting_row input:last-child {
-  margin-right: 0;
+#top6 .shooting_row input,
+#dynamic .shooting_row input,
+#top6 .time_row input[id$="_time_ms"],
+#dynamic .time_row input[id$="_time_ms"] {
+  width: 1.5em;
+  min-width: 1.5em;
+  max-width: 1.5em;
+  box-sizing: border-box;
+  text-align: center;
+  padding-inline: 2px;
+  font-size: 16px;
 }
 
-#top6 .time_row > label:first-child,
-#dynamic .time_row > label:first-child {
-  margin-left: 0;
+#top6 .time_row input[id$="_time_min"],
+#top6 .time_row input[id$="_time_sec"],
+#dynamic .time_row input[id$="_time_min"],
+#dynamic .time_row input[id$="_time_sec"] {
+  width: 2.5em;
+  min-width: 2.5em;
+  max-width: 2.5em;
+  box-sizing: border-box;
+  text-align: center;
+  padding-inline: 2px;
+  font-size: 16px;
 }
 
 #top6 p,
@@ -117,6 +133,18 @@ hr {
   margin: 12px 0;
   border: 0;
   border-top: 1px solid #9bb8d1;
+}
+
+@media (min-width: 750px) {
+  #top6 .time_row > label:first-child {
+    width: 4em;
+    text-align: right;
+  }
+
+  #dynamic .time_row > label:first-child {
+    width: 1.5em;
+    text-align: right;
+  }
 }
 
 @media (max-width: 750px) {
@@ -174,7 +202,9 @@ hr {
   #race {
     width: 210px;
   }
+}
 
+@media (max-width: 425px) {
   #top6 p,
   #dynamic p {
     grid-template-columns: max-content max-content;
@@ -202,18 +232,6 @@ hr {
     grid-column: 2;
     grid-row: 3;
     margin-left: 24px;
-  }
-}
-
-@media (min-width: 750px) {
-  #top6 .time_row > label:first-child {
-    width: 4em;
-    text-align: right;
-  }
-
-  #dynamic .time_row > label:first-child {
-    width: 1.5em;
-    text-align: right;
   }
 }
 

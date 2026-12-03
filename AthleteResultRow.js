@@ -86,7 +86,7 @@ class AthleteResultRow {
         input.inputMode = "numeric";
         input.id = `place_${this.athleteNumber}_time_${part}`;
         input.placeholder = "0";
-        input.size = 1;
+        input.size = part === "ms" ? 1 : 2;
         input.maxLength = part === "ms" ? 1 : 2;
 
         timeElements.push(label, input);
